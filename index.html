@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 NEBULA | Tosh, Qaychi, Qog'oz 3000</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Space Grotesk', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* 3D Koinot fon */
+        .universe {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 20% 30%, #0a0a2a 0%, #000 100%);
+            z-index: -5;
+        }
+
+        /* Galaktika */
+        .galaxy {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 50px,
+                rgba(100, 100, 255, 0.02) 50px,
+                rgba(100, 100, 255, 0.02) 100px
+            );
+            animation: galaxyShift 60s linear infinite;
+        }
+
+        @keyframes galaxyShift {
+            from { background-position: 0 0; }
+            to { background-position: 1000px 500px; }
+        }
+
+        /* 3D Yulduzlar */
+        .stars-3d {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            perspective: 500px;
+            transform-style: preserve-3d;
+        }
+
+        .star-3d {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            transform: translateZ(0px);
+            animation: starTwinkle 4s infinite, starMove 30s linear infinite;
+            box-shadow: 0 0 10px white;
+        }
+
+        @keyframes starTwinkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(0.5); }
+        }
+
+        @keyframes starMove {
+            from { transform: translateZ(0px) translateY(0); }
+            to { transform: translateZ(500px) translateY(-1000px); }
+        }
+
+        /* Nebula (Tumanlik) */
+        .nebula {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 30% 40%, rgba(255, 100, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 70% 60%, rgba(100, 255, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 20% 80%, rgba(255, 200, 100, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(100, 100, 255, 0.2) 0%, transparent 50%);
+            filter: blur(40px);
+            animation: nebulaPulse 10s ease-in-out infinite;
+        }
+
+        @keyframes nebulaPulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        /* Sayyoralar */
+        .planet-3d {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(5px);
+            mix-blend-mode: screen;
+            animation: planetFloat 20s infinite;
+        }
+
+        .planet-3d-1 {
+            width: 300px;
+            height: 300px;
+            top: -100px;
+            right: -100px;
+            background: radial-gradient(circle at 30% 30%, #ff6b6b, #4ecdc4);
+            box-shadow: 
+                0 0 100px #ff6b6b,
+                inset -50px -50px 100px rgba(0,0,0,0.5);
+            animation: planetRotate 30s linear infinite;
+        }
+
+        .planet-3d-2 {
+            width: 400px;
+            height: 400px;
+            bottom: -200px;
+            left: -200px;
+            background: radial-gradient(circle at 70% 70%, #4ecdc4, #45b7d1);
+            box-shadow: 
+                0 0 150px #4ecdc4,
+                inset 50px 50px 100px rgba(0,0,0,0.5);
+            animation: planetRotate 40s linear infinite reverse;
+        }
+
+        @keyframes planetRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes planetFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-30px); }
+        }
+
+        /* Quasar (yorug'lik manbai) */
+        .quasar {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.3) 0%, transparent 70%);
+            animation: quasarPulse 5s ease-in-out infinite;
+        }
+
+        @keyframes quasarPulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.2); }
+        }
+
+        /* O'yin konteyneri - zamonaviy shisha effekt */
+        .game-container {
+            background: rgba(20, 20, 40, 0.3);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 60px;
+            padding: 50px 40px;
+            width: 90%;
+            max-width: 700px;
+            position: relative;
+            z-index: 10;
+            box-shadow: 
+                0 30px 60px rgba(0, 0, 0, 0.7),
+                0 0 0 2px rgba(255, 255, 255, 0.1) inset,
+                0 0 50px rgba(78, 205, 196, 0.3);
+            animation: containerGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes containerGlow {
+            0%, 100% { box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), 0 0 0 2px rgba(255, 255, 255, 0.1) inset, 0 0 50px rgba(78, 205, 196, 0.3); }
+            50% { box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), 0 0 0 2px rgba(255, 255, 255, 0.2) inset, 0 0 80px rgba(255, 107, 107, 0.4); }
+        }
+
+        /* Neon Title */
+        .neon-title {
+            text-align: center;
+            font-size: 3em;
+            font-weight: 700;
+            margin-bottom: 40px;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: transparent;
+            -webkit-text-stroke: 2px white;
+            text-shadow: 
+                0 0 10px #4ecdc4,
+                0 0 20px #4ecdc4,
+                0 0 40px #4ecdc4,
+                0 0 80px #ff6b6b;
+            animation: titleFlicker 3s infinite;
+        }
+
+        @keyframes titleFlicker {
+            0%, 100% { opacity: 1; text-shadow: 0 0 10px #4ecdc4, 0 0 20px #4ecdc4, 0 0 40px #4ecdc4, 0 0 80px #ff6b6b; }
+            92% { opacity: 1; }
+            93% { opacity: 0.3; }
+            94% { opacity: 1; }
+        }
+
+        /* Holo Display */
+        .holo-display {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 40px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .holo-display::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0.1) 50%,
+                transparent 70%
+            );
+            animation: holoScan 4s linear infinite;
+        }
+
+        @keyframes holoScan {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* 3D Qo'llar */
+        .hands-3d {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 40px 0;
+            perspective: 1000px;
+        }
+
+        .hand-3d {
+            text-align: center;
+            transform-style: preserve-3d;
+            animation: hand3DFloat 3s ease-in-out infinite;
+            position: relative;
+        }
+
+        .hand-3d.user-hand {
+            transform: rotateY(10deg) rotateX(5deg);
+        }
+
+        .hand-3d.bot-hand {
+            transform: rotateY(-10deg) rotateX(5deg);
+        }
+
+        .hand-icon-3d {
+            font-size: 10em;
+            filter: drop-shadow(0 0 30px cyan);
+            transform: translateZ(30px);
+            animation: handIconPulse 2s infinite;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: block;
+            text-shadow: 
+                0 0 20px currentColor,
+                0 0 40px currentColor,
+                0 0 60px currentColor;
+        }
+
+        .hand-icon-3d:hover {
+            transform: translateZ(50px) scale(1.1);
+            filter: drop-shadow(0 0 50px gold);
+        }
+
+        @keyframes hand3DFloat {
+            0%, 100% { transform: translateY(0px) rotateY(10deg); }
+            50% { transform: translateY(-20px) rotateY(15deg); }
+        }
+
+        @keyframes handIconPulse {
+            0%, 100% { text-shadow: 0 0 20px cyan, 0 0 40px cyan; }
+            50% { text-shadow: 0 0 30px gold, 0 0 60px gold; }
+        }
+
+        .hand-label-3d {
+            color: white;
+            font-size: 1.2em;
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            background: linear-gradient(45deg, #4ecdc4, #ff6b6b);
+            
+            -webkit-text-fill-color: transparent;
+            transform: translateZ(20px);
+        }
+
+        /* VS Crystal */
+        .vs-crystal {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            font-weight: 900;
+            color: white;
+            transform: rotate(45deg) translateZ(50px);
+            box-shadow: 
+                0 0 30px #ff6b6b,
+                0 0 60px #4ecdc4;
+            animation: crystalSpin 4s linear infinite;
+        }
+
+        .vs-crystal span {
+            transform: rotate(-45deg);
+        }
+
+        @keyframes crystalSpin {
+            from { transform: rotate(45deg) translateZ(50px) rotateY(0deg); }
+            to { transform: rotate(45deg) translateZ(50px) rotateY(360deg); }
+        }
+
+        /* HUD Score Panel */
+        .hud-panel {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .hud-item {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(78, 205, 196, 0.3);
+            border-radius: 30px;
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hud-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #4ecdc4, #ff6b6b, transparent);
+            animation: hudScan 2s linear infinite;
+        }
+
+        @keyframes hudScan {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(100%); }
+        }
+
+        .hud-label {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9em;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .hud-value {
+            font-size: 4em;
+            font-weight: 700;
+            background: linear-gradient(45deg, #4ecdc4, #ff6b6b);
+            
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            text-shadow: 0 0 20px rgba(78, 205, 196, 0.5);
+        }
+
+        /* Quantum Buttons */
+        .quantum-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .quantum-btn {
+            background: rgba(20, 20, 40, 0.8);
+            border: none;
+            border-radius: 40px;
+            padding: 30px 20px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .quantum-btn::before {
+            content: '';
+            position: absolute;
+            top: var(--y);
+            left: var(--x);
+            transform: translate(-50%, -50%);
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(78, 205, 196, 0.5), transparent);
+            transition: width 0.5s, height 0.5s;
+        }
+
+        .quantum-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .quantum-btn:hover {
+            transform: translateY(-10px) scale(1.05);
+            border-color: #4ecdc4;
+            box-shadow: 0 20px 40px rgba(78, 205, 196, 0.3);
+        }
+
+        .quantum-btn-icon {
+            font-size: 4em;
+            display: block;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 20px cyan);
+            position: relative;
+            z-index: 1;
+        }
+
+        .quantum-btn-text {
+            color: white;
+            font-size: 1.2em;
+            font-weight: 600;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Holo Message */
+        .holo-message {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #4ecdc4;
+            border-radius: 30px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: center;
+            color: white;
+            font-size: 1.3em;
+            font-weight: 500;
+            letter-spacing: 2px;
+            position: relative;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 30px rgba(78, 205, 196, 0.3);
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* WIN Animation 3D */
+        .win-3d {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 10em;
+            font-weight: 900;
+            text-transform: uppercase;
+            z-index: 1000;
+            pointer-events: none;
+            animation: win3D 2s forwards;
+            transform-style: preserve-3d;
+        }
+
+        @keyframes win3D {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.1) rotateX(0deg);
+                text-shadow: 0 0 0 white;
+            }
+            50% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.5) rotateX(360deg);
+                text-shadow: 
+                    0 0 30px gold,
+                    0 0 60px orange,
+                    0 0 90px red;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(2) rotateX(720deg);
+                text-shadow: 
+                    0 0 60px cyan,
+                    0 0 120px blue,
+                    0 0 180px purple;
+            }
+        }
+
+        /* Reset Button */
+        .reset-quantum {
+            background: linear-gradient(45deg, #ff6b6b, #c44569);
+            border: none;
+            border-radius: 40px;
+            padding: 18px 40px;
+            color: white;
+            font-size: 1.2em;
+            font-weight: 600;
+            letter-spacing: 3px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reset-quantum:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255, 107, 107, 0.4);
+            letter-spacing: 5px;
+        }
+
+        /* Energy particles */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #4ecdc4;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: particleFloat 2s ease-out forwards;
+        }
+
+        @keyframes particleFloat {
+            to {
+                transform: translateY(-100px) translateX(var(--x)) scale(0);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Koinot fon (3D) -->
+    <div class="universe"></div>
+    <div class="galaxy"></div>
+    <div class="nebula"></div>
+    
+    <!-- 3D Yulduzlar -->
+    <div class="stars-3d" id="stars3d"></div>
+    
+    <!-- Sayyoralar -->
+    <div class="planet-3d planet-3d-1"></div>
+    <div class="planet-3d planet-3d-2"></div>
+    
+    <!-- Quasar -->
+    <div class="quasar"></div>
+
+    <!-- O'yin konteyneri -->
+    <div class="game-container">
+        <h1 class="neon-title">NEBULA WARS</h1>
+
+        <!-- Holo Display -->
+        <div class="holo-display">
+            <!-- 3D Qo'llar -->
+            <div class="hands-3d">
+                <div class="hand-3d user-hand">
+                    <span class="hand-icon-3d" id="userHand3D">👤</span>
+                    <div class="hand-label-3d" id="userChoice3D">SIZ</div>
+                </div>
+                <div class="vs-crystal">
+                    <span>VS</span>
+                </div>
+                <div class="hand-3d bot-hand">
+                    <span class="hand-icon-3d" id="botHand3D">🤖</span>
+                    <div class="hand-label-3d" id="botChoice3D">BOT</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HUD Panel -->
+        <div class="hud-panel">
+            <div class="hud-item">
+                <div class="hud-label">PLAYER ENERGY</div>
+                <div class="hud-value" id="userScore">0</div>
+            </div>
+            <div class="hud-item">
+                <div class="hud-label">BOT POWER</div>
+                <div class="hud-value" id="botScore">0</div>
+            </div>
+        </div>
+
+        <!-- Quantum Buttons -->
+        <div class="quantum-buttons">
+            <button class="quantum-btn" onclick="play('tosh')" id="toshBtn" onmousemove="updateBtnEffect(event)">
+                <span class="quantum-btn-icon">✊</span>
+                <span class="quantum-btn-text">TOSH</span>
+            </button>
+            <button class="quantum-btn" onclick="play('qaychi')" id="qaychiBtn" onmousemove="updateBtnEffect(event)">
+                <span class="quantum-btn-icon">✌️</span>
+                <span class="quantum-btn-text">QAYCHI</span>
+            </button>
+            <button class="quantum-btn" onclick="play('qogoz')" id="qogozBtn" onmousemove="updateBtnEffect(event)">
+                <span class="quantum-btn-icon">✋</span>
+                <span class="quantum-btn-text">QOG'OZ</span>
+            </button>
+        </div>
+
+        <!-- Holo Message -->
+        <div class="holo-message" id="message">
+            ⚡ TANLOVNI AMALGA OSHIRING ⚡
+        </div>
+
+        <!-- Reset Button -->
+        <button class="reset-quantum" id="restartBtn" onclick="resetGame()">
+            <span>🌀</span>
+            <span>QUANTUM RESET</span>
+        </button>
+    </div>
+
+    <!-- WIN overlay -->
+    <div id="winOverlay" style="display: none;"></div>
+
+    <script>
+        // 3D yulduzlar yaratish
+        function create3DStars() {
+            const starsContainer = document.getElementById('stars3d');
+            for (let i = 0; i < 300; i++) {
+                const star = document.createElement('div');
+                star.className = 'star-3d';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 10 + 's';
+                star.style.animationDuration = 20 + Math.random() * 40 + 's';
+                star.style.transform = `translateZ(${Math.random() * 500}px)`;
+                star.style.background = `rgb(${200 + Math.random() * 55}, ${200 + Math.random() * 55}, 255)`;
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Qo'l ikonkalari
+        const handIcons3D = {
+            'tosh': '✊',
+            'qaychi': '✌️',
+            'qogoz': '✋',
+            'default': '👤',
+            'bot': '🤖'
+        };
+
+        class NebulaGame {
+            constructor() {
+                this.userScore = 0;
+                this.botScore = 0;
+                this.maxScore = 5;
+                this.isGameOver = false;
+                
+                this.rules = {
+                    'tosh': 'qaychi',
+                    'qaychi': 'qogoz',
+                    'qogoz': 'tosh'
+                };
+
+                this.userHand = document.getElementById('userHand3D');
+                this.botHand = document.getElementById('botHand3D');
+                this.userLabel = document.getElementById('userChoice3D');
+                this.botLabel = document.getElementById('botChoice3D');
+                this.userScoreEl = document.getElementById('userScore');
+                this.botScoreEl = document.getElementById('botScore');
+                this.messageEl = document.getElementById('message');
+                this.winOverlay = document.getElementById('winOverlay');
+            }
+
+            play(userChoice) {
+                if (this.isGameOver) return;
+
+                const choices = ['tosh', 'qaychi', 'qogoz'];
+                const botChoice = choices[Math.floor(Math.random() * 3)];
+
+                this.updateHands(userChoice, botChoice);
+                this.createParticles();
+
+                let result = '';
+                let winner = null;
+
+                if (userChoice === botChoice) {
+                    result = "🌌 QUANTUM TENGILIK 🌌";
+                } else if (this.rules[userChoice] === botChoice) {
+                    this.userScore++;
+                    result = "⚡ PLAYER WIN ⚡";
+                    winner = 'user';
+                    this.showWinMessage('WIN', '#4ecdc4');
+                } else {
+                    this.botScore++;
+                    result = "🤖 BOT VICTORY 🤖";
+                    winner = 'bot';
+                    this.showWinMessage('BOT WIN', '#ff6b6b');
+                }
+
+                this.updateScores();
+                this.messageEl.innerHTML = `✨ ${result} ✨`;
+
+                if (this.userScore === this.maxScore || this.botScore === this.maxScore) {
+                    this.gameOver(winner);
+                }
+            }
+
+            updateHands(userChoice, botChoice) {
+                this.userHand.textContent = handIcons3D[userChoice];
+                this.botHand.textContent = handIcons3D[botChoice];
+                this.userLabel.textContent = userChoice.toUpperCase();
+                this.botLabel.textContent = botChoice.toUpperCase();
+                
+                // 3D animatsiya
+                this.userHand.style.transform = 'scale(1.3) rotate(10deg)';
+                this.botHand.style.transform = 'scale(1.3) rotate(-10deg)';
+                
+                setTimeout(() => {
+                    this.userHand.style.transform = '';
+                    this.botHand.style.transform = '';
+                }, 200);
+            }
+
+            showWinMessage(text, color) {
+                this.winOverlay.style.display = 'block';
+                this.winOverlay.className = 'win-3d';
+                this.winOverlay.textContent = text;
+                this.winOverlay.style.color = color;
+                this.winOverlay.style.textShadow = `0 0 50px ${color}`;
+                
+                setTimeout(() => {
+                    this.winOverlay.style.display = 'none';
+                }, 2000);
+            }
+
+            createParticles() {
+                for (let i = 0; i < 20; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.style.left = '50%';
+                    particle.style.top = '50%';
+                    particle.style.setProperty('--x', (Math.random() - 0.5) * 200 + 'px');
+                    particle.style.background = `hsl(${Math.random() * 360}, 100%, 70%)`;
+                    document.body.appendChild(particle);
+                    
+                    setTimeout(() => particle.remove(), 2000);
+                }
+            }
+
+            updateScores() {
+                this.userScoreEl.textContent = this.userScore;
+                this.botScoreEl.textContent = this.botScore;
+                
+                this.userScoreEl.style.transform = 'scale(1.5)';
+                this.botScoreEl.style.transform = 'scale(1.5)';
+                setTimeout(() => {
+                    this.userScoreEl.style.transform = 'scale(1)';
+                    this.botScoreEl.style.transform = 'scale(1)';
+                }, 200);
+            }
+
+            gameOver(winner) {
+                this.isGameOver = true;
+                
+                document.getElementById('toshBtn').disabled = true;
+                document.getElementById('qaychiBtn').disabled = true;
+                document.getElementById('qogozBtn').disabled = true;
+                
+                if (winner === 'user') {
+                    this.messageEl.innerHTML = '🏆 NEBULA CHEMPIONI 🏆';
+                    this.showWinMessage('CHAMPION', 'gold');
+                } else {
+                    this.messageEl.innerHTML = '💀 BOT HUKMRONLIGI 💀';
+                    this.showWinMessage('GAME OVER', 'red');
+                }
+                
+                document.getElementById('restartBtn').style.display = 'flex';
+            }
+
+            reset() {
+                this.userScore = 0;
+                this.botScore = 0;
+                this.isGameOver = false;
+                
+                this.userHand.textContent = '👤';
+                this.botHand.textContent = '🤖';
+                this.userLabel.textContent = 'SIZ';
+                this.botLabel.textContent = 'BOT';
+                
+                this.updateScores();
+                this.messageEl.innerHTML = '⚡ QUANTUM FIELD ACTIVATED ⚡';
+                
+                document.getElementById('toshBtn').disabled = false;
+                document.getElementById('qaychiBtn').disabled = false;
+                document.getElementById('qogozBtn').disabled = false;
+                document.getElementById('restartBtn').style.display = 'none';
+                
+                this.winOverlay.style.display = 'none';
+            }
+        }
+
+        // Tugma effekti
+        function updateBtnEffect(e) {
+            const btn = e.currentTarget;
+            const rect = btn.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            btn.style.setProperty('--x', x + 'px');
+            btn.style.setProperty('--y', y + 'px');
+        }
+
+        // O'yinni ishga tushirish
+        create3DStars();
+        const game = new NebulaGame();
+
+        function play(choice) {
+            game.play(choice);
+        }
+
+        function resetGame() {
+            game.reset();
+        }
+
+        // Klaviatura boshqaruvi
+        document.addEventListener('keydown', (e) => {
+            if (game.isGameOver) return;
+            
+            switch(e.key.toLowerCase()) {
+                case 't':
+                case '1':
+                    play('tosh');
+                    break;
+                case 'q':
+                case '2':
+                    play('qaychi');
+                    break;
+                case 'k':
+                case '3':
+                case 'p':
+                    play('qogoz');
+                    break;
+                case 'r':
+                    resetGame();
+                    break;
+            }
+        });
+
+        // Mouse tracking for 3D effect
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth - 0.5;
+            const y = e.clientY / window.innerHeight - 0.5;
+            
+            const hands = document.querySelectorAll('.hand-3d');
+            hands.forEach(hand => {
+                hand.style.transform = `rotateY(${x * 20}deg) rotateX(${y * 10}deg) translateY(${y * 20}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
